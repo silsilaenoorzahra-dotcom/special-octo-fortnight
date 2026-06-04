@@ -1,0 +1,115 @@
+{
+  "theme": "LIGHT",
+  "archetype": "1 (Organic & Earthy)",
+  "emotional_tone": "Calm, reflective, secure, and warm",
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Inter",
+    "font_pairings_rationale": "Outfit provides a warm, geometric, rounded friendliness that avoids feeling clinical, while Inter ensures perfect readability for journal entries."
+  },
+  "colors": {
+    "primary": "#4A6741",
+    "primary_light": "#E9F0E6",
+    "background": "#FDFCF8",
+    "surface": "#FFFFFF",
+    "text_primary": "#2D372B",
+    "text_secondary": "#5C6B5A",
+    "accent_warm": "#DDA77B",
+    "mood_colors": {
+      "rad": "#E89B71",
+      "good": "#E0C070",
+      "meh": "#A3B19B",
+      "bad": "#7E8C9A",
+      "awful": "#6B5A68"
+    }
+  },
+  "layout_spacing": {
+    "safe_area_padding": "pt-12 pb-8",
+    "screen_padding": "px-6",
+    "card_padding": "p-5",
+    "bottom_tab_height": "h-20"
+  },
+  "components": {
+    "cards": {
+      "style": "bg-white rounded-[24px] shadow-sm border border-[#E9F0E6]",
+      "interaction": "active:scale-[0.98] transition-transform"
+    },
+    "buttons": {
+      "primary": "bg-[#4A6741] text-white rounded-full py-4 px-6 font-semibold active:opacity-80 transition-all",
+      "secondary": "bg-[#E9F0E6] text-[#4A6741] rounded-full py-4 px-6 font-medium active:bg-[#DCE6D8] transition-all",
+      "fab": "fixed bottom-24 right-6 w-14 h-14 bg-[#4A6741] text-white rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform"
+    },
+    "inputs": {
+      "text_area": "bg-transparent text-xl leading-relaxed text-[#2D372B] placeholder:text-[#A3B19B] w-full resize-none focus:outline-none"
+    },
+    "bottom_nav": {
+      "style": "fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/90 backdrop-blur-xl border-t border-[#E9F0E6] flex justify-around items-center h-20 pb-safe z-50",
+      "active_icon": "text-[#4A6741]",
+      "inactive_icon": "text-[#A3B19B]"
+    }
+  },
+  "screens": {
+    "home": {
+      "sections": [
+        "Greeting & Date header (Large typography)",
+        "Today's Mood Card (Interactive scale on press, calming gradient background if filled)",
+        "Streak Counter (Small chip, using accent_warm)",
+        "Recent Entries List (Cards with minimal preview, max 3)"
+      ]
+    },
+    "journal_composer": {
+      "sections": [
+        "Header (Cancel/Save buttons)",
+        "Date & Time",
+        "Large Auto-growing Text Input (Generous padding)",
+        "Live AI Analysis Indicator (Floating chip showing mood detected so far)"
+      ]
+    },
+    "entry_detail": {
+      "sections": [
+        "Date Header",
+        "Full Text (Generous line height, text-lg or text-xl)",
+        "AI Analysis Card (Mood label, score, detailed insight - styled with glassmorphism over gradient background)",
+        "Affirmation Card (Warm accent styling)"
+      ]
+    },
+    "calendar_insights": {
+      "sections": [
+        "Month Header",
+        "Heatmap Calendar Grid (Rounded cells, colored by mood_colors, 7 columns)",
+        "Weekly AI Summary (Text block in a card)",
+        "Monthly Distribution Chart (Simple bar or horizontal stacked bar)"
+      ]
+    }
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/7135013/pexels-photo-7135013.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "background_gradient",
+        "description": "Soft pastel green/blue gradient to be used as a background for the AI Affirmation card or Mood Analysis card."
+      },
+      {
+        "url": "https://images.pexels.com/photos/6985277/pexels-photo-6985277.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "hero_background",
+        "description": "Calm green gradient for the top hero section of the Home screen behind the greeting."
+      }
+    ]
+  },
+  "icons": {
+    "library": "lucide-react",
+    "rationale": "Lucide fits perfectly with the soft, rounded aesthetic."
+  },
+  "instructions_to_main_agent": [
+    "Design mobile-first. Use a wrapper like `max-w-md mx-auto h-screen relative overflow-y-auto bg-[#FDFCF8] pb-24` to simulate the mobile view context.",
+    "Ensure touch targets are large (minimum `min-h-[44px]`).",
+    "Use Framer Motion for page transitions and card tap states (e.g., `whileTap={{ scale: 0.98 }}`).",
+    "Always apply `data-testid` to interactive elements (e.g., `data-testid=\"save-entry-button\"`).",
+    "Implement the bottom navigation as a fixed element at the bottom of the mobile container.",
+    "Use the `Outfit` font for all headings, heavily utilizing `tracking-tight`.",
+    "For the Journal Composer, ensure the text area takes up most of the screen, focusing on an uninterrupted writing experience.",
+    "Do NOT use pure black or pure white shadows; tint the shadow to the primary color `shadow-[#4A6741]/10`.",
+    "Avoid using generic blue default colors for focus rings. Use `#E9F0E6` or `#4A6741`.",
+    "Since it's Expo React Native via Web, use Tailwind classes rigorously and rely on flex column layouts that stretch properly."
+  ]
+}
